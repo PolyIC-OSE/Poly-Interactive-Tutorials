@@ -1,6 +1,6 @@
 # Homopolymer partitioning
 
-[← All tutorials](../README.md) · [Open in Google Colab](https://colab.research.google.com/github/PolyIC-OSE/Poly-Interactive-Tutorials/blob/main/01-Homopolymer/reproduce_graph.ipynb)
+[← All tutorials](../README.md) · [Open in Google Colab](https://colab.research.google.com/github/PolyIC-OSE/Poly-Interactive-Tutorials/blob/main/01-Homopolymer/K_homopolyme.ipynb)
 
 This tutorial calculates and plots the partition coefficient for an unfunctionalized homopolymer in a slit-like pore.
 
@@ -12,21 +12,15 @@ This tutorial calculates and plots the partition coefficient for an unfunctional
 
 ## Run in Google Colab
 
-Open the notebook with the Colab link above, connect to a runtime, and select **Runtime → Run all**. The notebook uses Python and Matplotlib, which are available in standard Colab runtimes. If Matplotlib is unavailable, run `%pip install "matplotlib>=3.9,<4"` in a code cell and rerun the notebook.
+Open the notebook with the Colab link above, connect to a runtime, and select **Runtime → Run all**. The notebook uses Python, NumPy, Matplotlib, and IPython, which are available in standard Colab runtimes. If Matplotlib is unavailable, run `%pip install "matplotlib>=3.9,<4"` in a code cell and rerun the notebook.
 
-To keep changes, use **File → Save a copy in Drive**. The generated figure is stored in the runtime's temporary storage; download it from the Files panel if you want to keep it.
+To keep changes, use **File → Save a copy in Drive**. Save plots from the cell output before closing the runtime.
 
 ## Run locally
 
-First follow the environment setup in the [main guide](../README.md). Then, from the repository root, run:
+Follow the [local setup instructions](../README.md#run-locally), open [K_homopolyme.ipynb](K_homopolyme.ipynb) in Jupyter, and choose **Run → Run All Cells**.
 
-```bash
-python 01-Homopolymer/reproduce_graph.py
-```
-
-To use the notebook instead, start Jupyter from the repository root with `python -m jupyter notebook` and open `01-Homopolymer/reproduce_graph.ipynb`.
-
-The script saves `reproduced_graph.png` in the current working directory. Running it from the tutorial folder will overwrite that folder's example figure; run a copy in a scratch folder to preserve the original.
+Both plots appear inline. The example PNG is left unchanged.
 
 ## What to change
 
@@ -36,8 +30,7 @@ The default `terms=101` includes the 51 odd modes from 1 through 101; it does no
 
 ## Files and credit
 
-- `reproduce_graph.ipynb`: explained calculation and plot.
-- `reproduce_graph.py`: standalone version of the calculation.
+- `K_homopolyme.ipynb`: explained calculation and plot.
 - `reproduced_graph.png`: example output.
 - `requirements.txt`: tutorial-specific dependency list.
 
