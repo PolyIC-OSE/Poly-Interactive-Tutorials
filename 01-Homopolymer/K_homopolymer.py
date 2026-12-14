@@ -1,6 +1,6 @@
 """Generate the Homopolymer Graph for the slit-pore partition coefficient.
 
-The series used here is the slit-pore result from the supplied text:
+The series used here is the slit-pore result from the reference:
 
     K(g, lambda) = sum[2 lambda**2 /
         (alpha_m**2 * (lambda**2 + alpha_m**2 + lambda))

@@ -32,7 +32,8 @@ def root_squared(lambda_value: float, odd_m: int) -> float:
         beta = bisect(
             lambda beta: beta * math.tanh(beta) + lambda_value,
             1e-12,
-            math.sqrt(-lambda_value) + 2,
+            #math.sqrt(-lambda_value) + 2,
+            abs(lambda_value) + 2,
         )
         return -(beta * beta)
 
@@ -71,7 +72,7 @@ def K_homopolymer(g: float, lambda_value: float, terms: int = 101) -> float:
 def U1(lambda_value: float, g: float, terms: int = 101) -> float:
     """One-end contact probability from Eq. 9."""
     if lambda_value == 0:
-        return 0.0
+        return 1.0
 
     total = 0.0
     for odd_m in range(1, terms + 1, 2):
@@ -86,7 +87,7 @@ def U2(lambda_value: float, g: float, terms: int = 101) -> float:
     """Two-end contact probability from Eq. 10."""
     if lambda_value == 0:
         # At lambda=0, the first root has alpha_1^2=0 and Ak has limit 2.
-        total = 2.0
+        total = 1.0
         odd_modes = range(3, terms + 1, 2)
     else:
         total = 0.0
@@ -119,7 +120,7 @@ def K_doubly_functionalized(
     )
 
 
-def chain_length_to_g(chain_length: int, b_over_d: float = 1.0) -> float:
+def chain_length_to_g(chain_length: int, b_over_d: float) -> float:
     """Convert chain length N to g=R/d using R=b sqrt(N/6)."""
     return math.sqrt(chain_length / 6.0) * b_over_d
 
@@ -148,7 +149,11 @@ def main() -> None:
     fig.savefig("singly_doubly_functionalized_K_vs_g.png", dpi=200, bbox_inches="tight")
 
     chain_lengths = list(range(1, 501))
-    b_over_d = 1.0
+    D = 20.0
+    R_P = D / 2.0
+    b = 1.0
+
+    b_over_pore_radius = b / R_P
     g_chain = [chain_length_to_g(n, b_over_d) for n in chain_lengths]
 
     lambda_value = 0.1
